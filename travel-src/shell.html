@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel Med Guide</title>
+<!-- <bedside-theme> -->
+<script>
+  // Bedside UI: apply the saved/system theme before first paint. Storage key: travel-medicine-theme
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('travel-medicine-theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = document.documentElement.getAttribute('data-theme');
+    if (t !== 'light' && t !== 'dark') t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    if (t === 'dark') document.documentElement.classList.add('dark');
+  })();
+  // Web fonts: added by script so the request does not block the first paint.
+  (function () {
+    var l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700;800&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap';
+    document.head.appendChild(l);
+  })();
+</script>
+<!-- </bedside-theme> -->
+<!--__VENDOR__-->
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body class="bg-slate-100 text-slate-900 antialiased">
+<div id="root"></div>
+<script>
+  (function () {
+    var framed = true;
+    try { framed = window.self !== window.top; } catch (e) {}
+    if (!framed || !window.IntersectionObserver) return;
+    var root = document.documentElement;
+    var probe = document.createElement('div');
+    probe.setAttribute('aria-hidden', 'true');
+    probe.setAttribute('data-frame-probe', '');
+    probe.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:100%;pointer-events:none;visibility:hidden;z-index:-1';
+    document.body.appendChild(probe);
+    var update = function (entries) {
+      if (!entries || !entries[0]) return;
+      var r = entries[0].intersectionRect;
+      var h = window.innerHeight || 0;
+      var topClip = Math.max(0, r.top);
+      var botClip = Math.max(0, h - r.bottom);
+      root.style.setProperty('--clip-top', topClip + 'px');
+      root.style.setProperty('--clip-bottom', botClip + 'px');
+      root.style.setProperty('--clip-pad', (topClip + botClip) + 'px');
+      if (topClip > 0 || botClip > 0) root.classList.add('frame-clipped');
+      else root.classList.remove('frame-clipped');
+    };
+    var observer = new IntersectionObserver(update, { threshold: [0, 0.05, 0.1, 0.25, 0.5, 0.75, 0.9, 1] });
+    observer.observe(probe);
+  })();
+</script>
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>

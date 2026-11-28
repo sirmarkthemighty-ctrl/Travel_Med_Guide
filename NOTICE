@@ -1,0 +1,22 @@
+Travel Med Guide
+Copyright (c) 2026 Warodom Phaenthong, M.D.
+
+The app's source code, layout, map interaction and clinical decision logic are licensed under the
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License (CC BY-NC-SA 4.0).
+The full licence text is in the LICENSE file and at
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+No warranty. The app is decision support for healthcare professionals. It does not replace the source
+documents, local protocols, product labels or clinical judgement.
+
+Not covered by this licence:
+- Clinical content summarises the references listed in the app (IDAT, Thai Department of Disease Control,
+  CDC, WHO, ISTM, Wilderness Medical Society). Those documents belong to their authors and publishers.
+  No source PDFs are included in this repository.
+- Surveillance figures come from the World Health Organization Global Health Observatory and remain subject
+  to WHO's terms of use. WHO does not endorse this app.
+- Country outlines are derived from Natural Earth (public domain).
+- React and ReactDOM (MIT License, Meta Platforms, Inc. and affiliates) are bundled in the built page.
+
+Fonts (IBM Plex Sans and IBM Plex Sans Thai) are loaded from Google Fonts at runtime and are licensed under
+the SIL Open Font License 1.1 by IBM.
