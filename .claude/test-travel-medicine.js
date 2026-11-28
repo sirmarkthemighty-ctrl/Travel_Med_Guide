@@ -30,7 +30,11 @@ const artifactPath = path.join(ROOT, 'travel-medicine.artifact.html');
 assert(fs.readFileSync(artifactPath, 'utf8').includes('claude:viewport-fit-sides'), 'Artifact copy must include Claude viewport-fit-sides meta');
 
 // Check Bedside UI typography & contrast rules in app.jsx (outside injected dark-theme dictionary)
-const appUi = fs.readFileSync(path.join(SRC, 'app.jsx'), 'utf8').split('// </bedside-dark>').pop();
+const appAll = fs.readFileSync(path.join(SRC, 'app.jsx'), 'utf8').split('// </bedside-dark>').pop();
+// the shared donate block (shared/donate/Donate.jsx) carries its own dark: styles
+assert(/\/\/ <donate>[\s\S]*data-donate-btn[\s\S]*data-donate-qr[\s\S]*\/\/ <\/donate>/.test(appAll), 'Donate block missing');
+assert(appAll.includes("<DonateButton isTh={lang === 'th'} />"), 'Donate button must be in the header');
+const appUi = appAll.replace(/\/\/ <donate>[\s\S]*?\/\/ <\/donate>/, '');
 assert(!appUi.includes('text-[9px]'), 'Smallest text in Bedside UI is 10px (never 9px)');
 assert(!appUi.includes('text-slate-400'), 'Secondary text must be slate-500 or darker');
 assert(!appUi.includes('hover:text-slate-800'), 'hover:text-slate-800 is unmapped in dark-theme-layer (use hover:text-slate-700)');

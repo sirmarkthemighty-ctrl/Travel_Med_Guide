@@ -79,6 +79,9 @@ button:active:not(:disabled) {
   button:active:not(:disabled) { transform: none !important; }
 }
 
+/* The donation QR sits on a white card in both themes so it scans reliably */
+html.dark div.light-lock.bg-white { background-color: #fff; }
+
 /* <bedside-base> */
 html, body { margin: 0; background: #f1f5f9; }
 html.dark, html.dark body { background: #0b1220; color-scheme: dark; }
