@@ -56,6 +56,16 @@ html.frame-clipped .fixed.inset-0 > * { max-height: 100%; }
 .md-map-band {
   transition: fill 280ms var(--md-ease), opacity 280ms var(--md-ease);
 }
+/* Map countries never draw the rectangular focus/tap box; keyboard focus traces the shape instead */
+svg [data-country] { outline: none; -webkit-tap-highlight-color: transparent; }
+svg path[data-country]:focus-visible,
+svg g[data-country]:focus-visible circle:last-of-type {
+  stroke: #4f46e5;
+  stroke-width: 2.5px;
+  vector-effect: non-scaling-stroke;
+}
+html.dark svg path[data-country]:focus-visible,
+html.dark svg g[data-country]:focus-visible circle:last-of-type { stroke: #a5b4fc; }
 button, select, input {
   transition-timing-function: var(--md-ease) !important;
   transition-duration: 200ms !important;

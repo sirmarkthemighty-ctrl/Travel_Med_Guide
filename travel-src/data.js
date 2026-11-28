@@ -24,7 +24,8 @@
         'Yellow fever status corrected for Burkina Faso, Benin, South Sudan, Nigeria and Liberia, and certificate rules for 22 other countries.',
         'Malaria areas corrected (including Myanmar, Dominican Republic, Ethiopia and Zimbabwe); Bhutan is now mosquito avoidance only.',
         'Brunei added to dog-rabies risk; Russia and Singapore added to Japanese encephalitis.',
-        'Rabies advice now follows the 2021 Thai DDC guideline: RIG for every exposure in immunocompromised travelers, and booster doses by time since the last dose.'
+        'Rabies advice now follows the 2021 Thai DDC guideline: RIG for every exposure in immunocompromised travelers, and booster doses by time since the last dose.',
+        'Clicking a country on the map no longer draws a rectangular box around it.'
       ]
     },
     {
@@ -63,7 +64,8 @@
         'แก้สถานะไข้เหลืองของบูร์กินาฟาโซ เบนิน ซูดานใต้ ไนจีเรีย และไลบีเรีย และข้อกำหนดใบรับรองของอีก 22 ประเทศ',
         'แก้พื้นที่มาลาเรีย (รวมเมียนมา โดมินิกัน เอธิโอเปีย และซิมบับเว) ภูฏานเปลี่ยนเป็นป้องกันยุงกัดอย่างเดียว',
         'เพิ่มบรูไนเป็นประเทศเสี่ยงพิษสุนัขบ้า และเพิ่มรัสเซียกับสิงคโปร์ใน Japanese encephalitis',
-        'คำแนะนำพิษสุนัขบ้าปรับตามแนวทางกรมควบคุมโรค 2564: ผู้ภูมิคุ้มกันบกพร่องให้ RIG ทุกครั้งที่สัมผัสโรค และกำหนดเข็มกระตุ้นตามระยะเวลาจากเข็มสุดท้าย'
+        'คำแนะนำพิษสุนัขบ้าปรับตามแนวทางกรมควบคุมโรค 2564: ผู้ภูมิคุ้มกันบกพร่องให้ RIG ทุกครั้งที่สัมผัสโรค และกำหนดเข็มกระตุ้นตามระยะเวลาจากเข็มสุดท้าย',
+        'คลิกเลือกประเทศบนแผนที่แล้วไม่มีกรอบสี่เหลี่ยมครอบอีกต่อไป'
       ]
     },
     'v1.0.0': {
