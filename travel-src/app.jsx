@@ -690,10 +690,6 @@ function App() {
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
             {DATA.APP_VERSION}
           </button>
-          <button onClick={() => setShowLegend(true)} aria-label={t.legendTitle} title={t.legendTitle} className="text-[10px] md:text-xs font-bold text-slate-600 bg-white shadow-sm px-2.5 py-1.5 rounded-full border border-slate-200 flex items-center gap-1 hover:bg-slate-50 hover:text-indigo-600 transition-all cursor-pointer">
-            <InfoIcon className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">{t.keyBtn}</span>
-          </button>
           <button onClick={() => setLang(lang === 'en' ? 'th' : 'en')} className="text-[10px] md:text-xs font-bold text-slate-700 bg-white shadow-sm px-2.5 py-1.5 rounded-full border border-slate-200 flex items-center gap-1.5 hover:bg-slate-50 transition-all cursor-pointer">
             {lang === 'en' ? 'ไทย' : 'EN'}
           </button>
@@ -705,7 +701,7 @@ function App() {
 
         {/* Header */}
         <header className="mb-3 md:mb-4">
-          <h1 className="text-lg sm:text-2xl md:text-3xl font-extrabold text-slate-800 mb-1 leading-tight sm:pr-72 md:pr-96 flex items-center gap-2 md:gap-2.5">
+          <h1 className="text-lg sm:text-2xl md:text-3xl font-extrabold text-slate-800 mb-1 leading-tight sm:pr-60 md:pr-72 flex items-center gap-2 md:gap-2.5">
             <MapIcon className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-indigo-600 shrink-0" />
             <span>{t.title}</span>
           </h1>
@@ -752,6 +748,10 @@ function App() {
                   return badgeReg ? <span className={`text-[10px] font-bold rounded border px-1.5 py-0.5 whitespace-nowrap ${REGION_CHIP[badgeReg]}`}>{t.regions[badgeReg]}</span> : null;
                 })()}
               </div>
+              <div className="flex items-center gap-1.5">
+              <button type="button" data-legend-btn onClick={() => setShowLegend(true)} aria-label={t.legendTitle} title={t.legendTitle} className="self-stretch text-[10px] md:text-xs font-bold text-slate-600 bg-slate-50 px-2.5 rounded-lg border border-slate-200 flex items-center gap-1 whitespace-nowrap hover:bg-slate-100 hover:text-indigo-600 transition-all cursor-pointer">
+                <InfoIcon className="w-3.5 h-3.5" /> {t.keyBtn}
+              </button>
               <div className="flex bg-slate-100 rounded-lg border border-slate-200 p-0.5 items-center">
                 <button type="button" onClick={() => setDestView('map')} aria-pressed={destView === 'map'}
                   className={`px-2.5 py-1 rounded-md text-[10px] md:text-xs font-bold flex items-center gap-1 cursor-pointer ${destView === 'map' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 hover:text-slate-700'}`}>
@@ -761,6 +761,7 @@ function App() {
                   className={`px-2.5 py-1 rounded-md text-[10px] md:text-xs font-bold flex items-center gap-1 cursor-pointer ${destView === 'table' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 hover:text-slate-700'}`}>
                   <TableIcon className="w-3.5 h-3.5" /> {t.viewTable}
                 </button>
+              </div>
               </div>
             </div>
 

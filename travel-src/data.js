@@ -12,7 +12,8 @@
         'References updated: IDAT adult immunization 2026 and CDC Yellow Book chapters; two untraceable Thai citations removed.',
         'Countries checked against the CDC country table, CDC dog-rabies list and CDC Japanese encephalitis table; malaria areas now named for every malaria country.',
         'Altitude: dexamethasone dose for children, acetazolamide duration and weight over 100 kg, and fuller HAPE advice.',
-        'Donate button with a PromptPay QR code to support the guide.'
+        'Donate button with a PromptPay QR code to support the guide.',
+        'The Key to symbols button now sits beside the Map / Table switch.'
       ],
       bugs: [
         'Rabies: "boosters only, no RIG" now applies only after a completed series; added warnings for late departure and immunocompromise, and the CDC 3-year limit.',
@@ -54,7 +55,8 @@
         'ปรับเอกสารอ้างอิง: คำแนะนำวัคซีนผู้ใหญ่ IDAT 2569 และบทใน CDC Yellow Book นำเอกสารไทย 2 รายการที่สืบค้นไม่พบออก',
         'ตรวจสอบรายประเทศกับตาราง CDC รายชื่อประเทศเสี่ยงพิษสุนัขบ้า และตาราง JE ของ CDC ระบุพื้นที่มาลาเรียครบทุกประเทศที่มีการแพร่เชื้อ',
         'ความสูง: เพิ่มขนาด Dexamethasone ในเด็ก ระยะเวลาและขนาด Acetazolamide เมื่อน้ำหนักเกิน 100 กก. และคำแนะนำ HAPE ที่ครบขึ้น',
-        'ปุ่มสนับสนุนพร้อม QR พร้อมเพย์สำหรับสนับสนุนคู่มือ'
+        'ปุ่มสนับสนุนพร้อม QR พร้อมเพย์สำหรับสนับสนุนคู่มือ',
+        'ย้ายปุ่มคำอธิบายสัญลักษณ์ไปไว้ข้างปุ่มสลับแผนที่/ตาราง'
       ],
       bugs: [
         'Rabies: "ฉีดกระตุ้นอย่างเดียว ไม่ต้องให้ RIG" ใช้เฉพาะผู้ที่ฉีดครบชุดแล้ว เพิ่มคำเตือนกรณีเดินทางกระชั้นและภูมิคุ้มกันบกพร่อง และเกณฑ์ 3 ปีของ CDC',
