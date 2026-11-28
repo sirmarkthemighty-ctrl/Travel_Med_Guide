@@ -25,7 +25,8 @@
         'Malaria areas corrected (including Myanmar, Dominican Republic, Ethiopia and Zimbabwe); Bhutan is now mosquito avoidance only.',
         'Brunei added to dog-rabies risk; Russia and Singapore added to Japanese encephalitis.',
         'Rabies advice now follows the 2021 Thai DDC guideline: RIG for every exposure in immunocompromised travelers, and booster doses by time since the last dose.',
-        'Clicking a country on the map no longer draws a rectangular box around it.'
+        'Clicking a country on the map no longer draws a rectangular box around it.',
+        'Vaccine cards with several points, such as rabies, now show them as a bullet list.'
       ]
     },
     {
@@ -65,7 +66,8 @@
         'แก้พื้นที่มาลาเรีย (รวมเมียนมา โดมินิกัน เอธิโอเปีย และซิมบับเว) ภูฏานเปลี่ยนเป็นป้องกันยุงกัดอย่างเดียว',
         'เพิ่มบรูไนเป็นประเทศเสี่ยงพิษสุนัขบ้า และเพิ่มรัสเซียกับสิงคโปร์ใน Japanese encephalitis',
         'คำแนะนำพิษสุนัขบ้าปรับตามแนวทางกรมควบคุมโรค 2564: ผู้ภูมิคุ้มกันบกพร่องให้ RIG ทุกครั้งที่สัมผัสโรค และกำหนดเข็มกระตุ้นตามระยะเวลาจากเข็มสุดท้าย',
-        'คลิกเลือกประเทศบนแผนที่แล้วไม่มีกรอบสี่เหลี่ยมครอบอีกต่อไป'
+        'คลิกเลือกประเทศบนแผนที่แล้วไม่มีกรอบสี่เหลี่ยมครอบอีกต่อไป',
+        'การ์ดวัคซีนที่มีหลายประเด็น เช่น พิษสุนัขบ้า แสดงเป็นรายการหัวข้อย่อย'
       ]
     },
     'v1.0.0': {
@@ -832,21 +834,21 @@
     if (c.rabies || t.animals) {
       const canineEndemic = !!c.rabies;
       const rec = canineEndemic ? (t.days >= 30 || t.animals || t.remote || p.age < 16) : t.animals;
-      const prefix = canineEndemic ? '' : (th ? 'พิษสุนัขบ้าในสุนัขความเสี่ยงต่ำหรือปลอดโรค แนะนำเฉพาะผู้สำรวจถ้ำ/สัมผัสค้างคาวหรือสัตว์ป่าโดยตรง • ' : 'Dog rabies low-risk or free; indicated only for caving, bat handling, or direct wildlife work. ');
+      const prefix = canineEndemic ? '' : (th ? 'พิษสุนัขบ้าในสุนัขความเสี่ยงต่ำหรือปลอดโรค แนะนำเฉพาะผู้สำรวจถ้ำ/สัมผัสค้างคาวหรือสัตว์ป่าโดยตรง\n' : 'Dog rabies low-risk or free; indicated only for caving, bat handling, or direct wildlife work\n');
       const schedule = p.immuno
         ? (th ? 'ผู้มีภูมิคุ้มกันบกพร่อง: ฉีดเข้ากล้ามเนื้อ 3 ครั้ง วันที่ 0, 7, 21–28 และตรวจภูมิ (ไม่ใช้วิธีฉีดเข้าผิวหนัง)' : 'Immunocompromised: 3 intramuscular doses on days 0, 7, 21–28, then check the titer (not intradermal)')
-        : (th ? 'ฉีด 2 ครั้ง วันที่ 0 และ 7 (IDAT 2569; ชนิดฉีดเข้าผิวหนังใช้วันที่ 0 และ 21–28 ได้) แนวทางกรมควบคุมโรค 2564 ระบุ 3 ครั้ง วันที่ 0, 7 และ 21 หรือ 28' : '2 doses on days 0 & 7 (IDAT 2026; intradermal may also use days 0 & 21–28). The 2021 Thai DDC guideline lists 3 doses on days 0, 7 and 21 or 28');
+        : (th ? 'ฉีด 2 ครั้ง วันที่ 0 และ 7 (IDAT 2569; ชนิดฉีดเข้าผิวหนังใช้วันที่ 0 และ 21–28 ได้)\nแนวทางกรมควบคุมโรค 2564 ระบุ 3 ครั้ง วันที่ 0, 7 และ 21 หรือ 28' : '2 doses on days 0 & 7 (IDAT 2026; intradermal may also use days 0 & 21–28)\nThe 2021 Thai DDC guideline lists 3 doses on days 0, 7 and 21 or 28');
       const late = p.depart < 7
-        ? (th ? ' — เหลือเวลา <7 วัน ไม่ทันฉีดครบชุดก่อนเดินทาง หากสัมผัสโรคก่อนฉีดครบ ห้ามถือว่ามีภูมิแล้ว ต้องได้รับการประเมินเพื่อรักษาหลังสัมผัสเต็มรูปแบบรวมถึง RIG'
-              : ' — <7 days to departure: the series cannot be completed before travel. If exposed before it is complete, do not count as pre-immunised: full post-exposure treatment, including assessment for RIG, is needed')
+        ? (th ? '\nเหลือเวลา <7 วัน ไม่ทันฉีดครบชุดก่อนเดินทาง หากสัมผัสโรคก่อนฉีดครบ ห้ามถือว่ามีภูมิแล้ว ต้องได้รับการประเมินเพื่อรักษาหลังสัมผัสเต็มรูปแบบรวมถึง RIG'
+              : '\n<7 days to departure: the series cannot be completed before travel. If exposed before it is complete, do not count as pre-immunised: full post-exposure treatment, including assessment for RIG, is needed')
         : '';
-      const wash = th ? ' • หากถูกสัตว์กัด/ข่วน ให้ล้างแผลด้วยสบู่นาน 15 นาทีและพบแพทย์ทันที • ' : '. After any bite or scratch: wash 15 min with soap and seek care urgently. ';
+      const wash = th ? '\nหากถูกสัตว์กัด/ข่วน ให้ล้างแผลด้วยสบู่นาน 15 นาทีและพบแพทย์ทันที\n' : '\nAfter any bite or scratch: wash 15 min with soap and seek care urgently\n';
       const after = p.immuno
         ? (th ? 'ภูมิคุ้มกันบกพร่อง (รวม HIV หรือได้ยากดภูมิ): เมื่อสัมผัสโรคต้องรักษาหลังสัมผัสเต็มรูปแบบรวมถึง RIG ทุกกรณี และฉีดวัคซีนเข้ากล้ามเนื้อ แม้เคยฉีดก่อนสัมผัสแล้ว (กรมควบคุมโรค 2564)'
               : 'Immunocompromised (including HIV or immunosuppressants): every exposure needs full post-exposure treatment including RIG, with vaccine given into muscle, even after pre-exposure doses (Thai DDC 2021).')
-        : (th ? 'ผู้ที่ฉีดก่อนสัมผัสครบแล้ว (หรือเคยฉีดหลังสัมผัสอย่างน้อย 3 เข็ม หรือเคยมีระดับภูมิ ≥0.5 IU/mL) ฉีดกระตุ้นอย่างเดียว ไม่ต้องให้ RIG: เข็มสุดท้ายภายใน 6 เดือน ฉีด 1 เข็ม; เกิน 6 เดือน ฉีดวันที่ 0 และ 3 (กรมควบคุมโรค 2564; IDAT 2569) • CDC นับว่าชุด 2 เข็มคุ้มครอง 3 ปี หากยังมีความเสี่ยงให้ตรวจภูมิหรือฉีดเข็มที่ 3'
-              : 'After a completed series (or at least 3 earlier post-exposure doses, or a documented titer ≥0.5 IU/mL): boosters only, no RIG: 1 dose if the last dose was within 6 months, otherwise days 0 and 3 (Thai DDC 2021; IDAT 2026). CDC counts the 2-dose series for 3 years; if risk continues, check a titer or give a 3rd dose.')
-          + (p.pregnant ? (th ? ' ตั้งครรภ์ไม่เป็นข้อห้ามของวัคซีนพิษสุนัขบ้าและ RIG (กรมควบคุมโรค 2564)' : ' Pregnancy is not a contraindication to rabies vaccine or RIG (Thai DDC 2021).') : '');
+        : (th ? 'ผู้ที่ฉีดก่อนสัมผัสครบแล้ว (หรือเคยฉีดหลังสัมผัสอย่างน้อย 3 เข็ม หรือเคยมีระดับภูมิ ≥0.5 IU/mL) ฉีดกระตุ้นอย่างเดียว ไม่ต้องให้ RIG\nเข็มกระตุ้น: เข็มสุดท้ายภายใน 6 เดือน ฉีด 1 เข็ม; เกิน 6 เดือน ฉีดวันที่ 0 และ 3 (กรมควบคุมโรค 2564; IDAT 2569)\nCDC นับว่าชุด 2 เข็มคุ้มครอง 3 ปี หากยังมีความเสี่ยงให้ตรวจภูมิหรือฉีดเข็มที่ 3'
+              : 'After a completed series (or at least 3 earlier post-exposure doses, or a documented titer ≥0.5 IU/mL): boosters only, no RIG\nBooster: 1 dose if the last dose was within 6 months, otherwise days 0 and 3 (Thai DDC 2021; IDAT 2026)\nCDC counts the 2-dose series for 3 years; if risk continues, check a titer or give a 3rd dose.')
+          + (p.pregnant ? (th ? '\nตั้งครรภ์ไม่เป็นข้อห้ามของวัคซีนพิษสุนัขบ้าและ RIG (กรมควบคุมโรค 2564)' : '\nPregnancy is not a contraindication to rabies vaccine or RIG (Thai DDC 2021).') : '');
       add(rec ? 'recommended' : 'consider', 'rabies',
         th ? 'Rabies Pre-Exposure (โรคพิษสุนัขบ้า — ก่อนสัมผัส)' : 'Rabies (pre-exposure)',
         prefix + schedule + late + wash + after);

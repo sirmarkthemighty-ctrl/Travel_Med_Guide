@@ -1067,7 +1067,13 @@ function App() {
                           )}
                         </div>
                       )}
-                      <p className="text-xs text-slate-600 leading-relaxed">{v.why}</p>
+                      {(() => {
+                        // one bullet per line break or warning sign
+                        const pts = v.why.split(/\n|\s+(?=⚠)/).map((s) => s.trim()).filter(Boolean);
+                        return pts.length > 1
+                          ? <ul data-why className="list-disc pl-4 space-y-1 text-xs text-slate-600 leading-relaxed">{pts.map((p, i) => <li key={i}>{p}</li>)}</ul>
+                          : <p className="text-xs text-slate-600 leading-relaxed">{v.why}</p>;
+                      })()}
                     </div>
                   );
                 })}
